@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>proXpertise — Learn. Level Up. Master.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#FF0000;--rd:#CC0000;--rl:#FF4444;--rp:#FFF5F5;--rm:#FFE0E0;
+  --w:#fff;--g50:#FAFAFA;--g100:#F5F5F5;--g200:#EEEEEE;--g300:#E0E0E0;
+  --g400:#BDBDBD;--g500:#9E9E9E;--g600:#757575;--g700:#616161;
+  --g800:#424242;--g900:#212121;
+  --bg:var(--w);--bg2:var(--g50);--bg3:var(--g100);
+  --border:var(--g200);--border2:var(--g300);
+  --text:var(--g900);--text2:var(--g600);--text3:var(--g400);
+  --card-bg:var(--w);
+  --fd:'Syne',sans-serif;--fb:'DM Sans',sans-serif;
+  --nav:64px;--r:12px;--rs:8px;
+  --sh:0 2px 16px rgba(0,0,0,.07);--shm:0 6px 28px rgba(0,0,0,.12);
+  --tr:.18s cubic-bezier(.4,0,.2,1);
+}
+[data-dark]{
+  --bg:#0f0f0f;--bg2:#1a1a1a;--bg3:#242424;
+  --border:#2a2a2a;--border2:#333;
+  --text:#f1f1f1;--text2:#aaa;--text3:#555;
+  --card-bg:#1a1a1a;
+  --g50:#1a1a1a;--g100:#242424;--g200:#2a2a2a;--g300:#333;
+  --g600:#888;--g700:#999;--g800:#bbb;--g900:#f1f1f1;
+  --rp:rgba(255,0,0,.12);--rm:rgba(255,0,0,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);color:var(--text);background:var(--bg);min-height:100vh;transition:background .3s,color .3s}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:100;height:var(--nav);background:var(--bg);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 1.5rem;gap:1rem;backdrop-filter:blur(12px)}
+.nav-logo{font-family:var(--fd);font-size:1.45rem;font-weight:800;color:var(--text);letter-spacing:-.5px;text-decoration:none;white-space:nowrap;flex-shrink:0}.nav-logo span{color:var(--red)}
+.nav-search{flex:1;max-width:520px;margin:0 auto;display:flex;align-items:center;background:var(--bg2);border:1.5px solid var(--border);border-radius:999px;padding:0 .9rem;transition:border-color var(--tr),box-shadow var(--tr)}.nav-search:focus-within{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,0,0,.1);background:var(--bg)}.nav-search input{flex:1;border:none;background:transparent;font-family:var(--fb);font-size:.88rem;padding:.55rem .4rem;color:var(--text);outline:none}.nav-search input::placeholder{color:var(--text3)}.nav-search .sico{background:none;border:none;cursor:pointer;color:var(--text3);padding:3px;display:flex;align-items:center}.nav-search .sico:hover{color:var(--red)}
+.nav-right{display:flex;gap:.5rem;align-items:center;flex-shrink:0}
+.btn{font-family:var(--fb);font-weight:500;font-size:.85rem;padding:.45rem 1.1rem;border-radius:999px;cursor:pointer;border:none;transition:all var(--tr);white-space:nowrap}
+.btn-o{background:transparent;border:1.5px solid var(--border2);color:var(--text)}.btn-o:hover{border-color:var(--red);color:var(--red)}
+.btn-r{background:var(--red);color:#fff}.btn-r:hover{background:var(--rd);transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,0,0,.35)}
+.icon-btn{width:36px;height:36px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);transition:all var(--tr);flex-shrink:0}.icon-btn:hover{background:var(--bg3);color:var(--red)}
+.avatar-wrap{position:relative}
+.av-btn{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-family:var(--fd);font-weight:700;font-size:.875rem;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all var(--tr)}.av-btn:hover{transform:scale(1.05);box-shadow:0 0 0 3px rgba(255,0,0,.25)}
+.udd{position:absolute;top:calc(100% + 8px);right:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--r);width:230px;box-shadow:var(--shm);padding:.5rem;opacity:0;pointer-events:none;transform:translateY(-6px);transition:all var(--tr);z-index:500}
+.udd.open{opacity:1;pointer-events:all;transform:translateY(0)}
+.ddhdr{padding:.6rem .75rem .5rem;border-bottom:1px solid var(--border);margin-bottom:.4rem}
+.ddname{font-weight:600;font-size:.88rem;color:var(--text)}.ddemail{font-size:.72rem;color:var(--text2)}
+.ddi{display:flex;align-items:center;gap:9px;padding:.55rem .75rem;border-radius:8px;font-size:.85rem;color:var(--text2);cursor:pointer;transition:all var(--tr)}.ddi:hover{background:var(--bg2);color:var(--text)}.ddi.danger{color:var(--red)}.ddi.danger:hover{background:var(--rp)}
+.dd-sep{height:1px;background:var(--border);margin:.3rem .5rem}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a0a0a 0%,#1a0000 55%,#2a0000 100%);padding:4.5rem 2rem 3.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 110%,rgba(255,0,0,.18),transparent)}
+.hero::after{content:'';position:absolute;top:-50%;left:-10%;width:500px;height:500px;background:radial-gradient(circle,rgba(255,0,0,.06),transparent 60%);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:.3rem .9rem;font-size:.78rem;color:rgba(255,255,255,.75);margin-bottom:1.25rem}.hero-badge b{color:#ff6666}
+.hero h1{font-family:var(--fd);font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:800;color:#fff;letter-spacing:-2px;line-height:1.06;margin-bottom:1.1rem}.hero h1 em{color:#ff5555;font-style:normal}
+.hero p{font-size:1.05rem;color:rgba(255,255,255,.6);max-width:520px;margin:0 auto 2.25rem;line-height:1.7}
+.hero-btns{display:flex;gap:.875rem;justify-content:center;flex-wrap:wrap}
+.bhp{background:var(--red);color:#fff;font-size:.95rem;padding:.8rem 1.875rem;border-radius:999px;border:none;font-family:var(--fb);font-weight:600;cursor:pointer;transition:all var(--tr)}
+.bhp:hover{background:var(--rd);transform:translateY(-2px);box-shadow:0 6px 22px rgba(255,0,0,.4)}
+.bhs{background:rgba(255,255,255,.09);color:#fff;font-size:.95rem;padding:.8rem 1.875rem;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-family:var(--fb);font-weight:500;cursor:pointer;transition:all var(--tr)}
+.bhs:hover{background:rgba(255,255,255,.16)}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;margin-top:3rem;flex-wrap:wrap}
+.hs-stat{text-align:center}.hs-n{font-family:var(--fd);font-size:1.875rem;font-weight:800;color:#fff}.hs-n span{color:#ff5555}.hs-l{font-size:.75rem;color:rgba(255,255,255,.45);margin-top:2px}
+
+/* CAT TABS */
+.cat-tabs{background:var(--bg);border-bottom:1px solid var(--border);position:sticky;top:var(--nav);z-index:90}
+.cti{max-width:1400px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none;padding:0 1.5rem}
+.cti::-webkit-scrollbar{display:none}
+.ctab{font-family:var(--fb);font-size:.855rem;font-weight:500;color:var(--text2);padding:.85rem 1.05rem;border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:2.5px solid transparent;transition:all var(--tr);display:flex;align-items:center;gap:5px}
+.ctab:hover{color:var(--text)}.ctab.active{color:var(--red);border-bottom-color:var(--red)}
+
+/* CONTAINER */
+.wrap{max-width:1400px;margin:0 auto;padding:0 1.5rem}
+
+/* SECTION */
+.sec{padding:2.5rem 0}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem}
+.sec-title{font-family:var(--fd);font-size:1.35rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.sec-badge{font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--rp);color:var(--rd);text-transform:uppercase;letter-spacing:.05em}
+.see-all{font-size:.82rem;color:var(--red);font-weight:600;cursor:pointer;border:none;background:none;display:flex;align-items:center;gap:3px;transition:gap var(--tr);padding:0}.see-all:hover{gap:7px}
+
+/* FILTERS BAR */
+.filters{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center}
+.filter-lbl{font-size:.8rem;color:var(--text2);font-weight:500;margin-right:.25rem}
+.fchip{font-family:var(--fb);font-size:.78rem;font-weight:500;padding:.35rem .85rem;border-radius:999px;background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);cursor:pointer;transition:all var(--tr)}
+.fchip:hover{border-color:var(--red);color:var(--red)}
+.fchip.active{background:var(--red);border-color:var(--red);color:#fff}
+.sort-sel{font-family:var(--fb);font-size:.78rem;padding:.35rem .75rem;border-radius:999px;background:var(--bg2);border:1.5px solid var(--border);color:var(--text2);cursor:pointer;outline:none;margin-left:auto;transition:border-color var(--tr)}
+.sort-sel:focus{border-color:var(--red)}
+
+/* VIDEO GRID */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.25rem}
+.vgrid.compact{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+
+/* VIDEO CARD */
+.vcard{background:var(--card-bg);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:all var(--tr);cursor:pointer;text-decoration:none;color:inherit;display:block;position:relative}
+.vcard:hover{transform:translateY(-4px);box-shadow:var(--shm);border-color:rgba(255,0,0,.4)}
+.vcard.bookmarked{border-color:rgba(255,0,0,.5)}
+.vthumb{position:relative;padding-bottom:56.25%;overflow:hidden}
+.vthumb .tpic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.vcard:hover .tpic{transform:scale(1.04)}
+.vthumb .tph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.75rem}
+.tlvl{position:absolute;bottom:8px;left:8px;padding:3px 9px;border-radius:999px;font-size:.67rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.lv-b{background:#22c55e;color:#fff}.lv-i{background:#f59e0b;color:#fff}.lv-a{background:var(--red);color:#fff}
+.tdur{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.82);color:#fff;padding:2px 7px;border-radius:5px;font-size:.72rem;font-weight:500}
+.tbm{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.9rem;transition:all var(--tr);opacity:0}
+.vcard:hover .tbm,.vcard.bookmarked .tbm{opacity:1}
+.tbm:hover,.vcard.bookmarked .tbm{background:var(--red)}
+.play-ov{position:absolute;inset:0;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;transition:background var(--tr)}
+.vcard:hover .play-ov{background:rgba(0,0,0,.28)}
+.play-ico{width:48px;height:48px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.7);transition:all var(--tr)}
+.vcard:hover .play-ico{opacity:1;transform:scale(1)}
+.play-ico::after{content:'';width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:13px solid white;margin-left:3px}
+.vinfo{padding:.8rem .95rem}
+.vtitle{font-family:var(--fd);font-size:.88rem;font-weight:600;line-height:1.4;color:var(--text);margin-bottom:.45rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vmeta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.76rem;color:var(--text2)}
+.vmeta .ch{color:var(--text);font-weight:500}.vmeta .dot::before{content:'·'}
+.vtags{display:flex;gap:5px;flex-wrap:wrap;margin-top:.55rem}
+.tag{font-size:.68rem;padding:2px 7px;border-radius:999px;background:var(--rp);color:var(--rd);font-weight:500}
+.vrating{display:flex;align-items:center;gap:3px;margin-top:.5rem;font-size:.73rem;color:var(--text2)}
+.stars{color:#f59e0b;letter-spacing:-1px}
+
+/* LEARNING PATH */
+.path-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:2rem}
+.path-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.1rem;flex-wrap:wrap;gap:.75rem}
+.path-tl{font-family:var(--fd);font-size:1rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:7px}
+.pbar-wrap{display:flex;align-items:center;gap:8px}
+.pbar{height:5px;background:var(--border);border-radius:999px;width:180px;overflow:hidden}
+.pfill{height:100%;background:var(--red);border-radius:999px;transition:width .7s ease}
+.ppct{font-size:.78rem;font-weight:700;color:var(--red)}
+.psteps{display:flex;overflow-x:auto;padding-bottom:.4rem;scrollbar-width:thin;scrollbar-color:var(--border) transparent;gap:0}
+.pstep{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:105px;padding:0 8px;position:relative;cursor:pointer}
+.pstep::before{content:'';position:absolute;top:18px;left:calc(50% + 18px);width:calc(100% - 36px);height:2px;background:var(--border)}
+.pstep:last-child::before{display:none}
+.pstep.done::before{background:var(--red)}
+.stepc{width:36px;height:36px;border-radius:50%;background:var(--bg3);color:var(--text2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.82rem;transition:all var(--tr);border:2px solid transparent;position:relative;z-index:1}
+.pstep.done .stepc{background:var(--red);color:#fff;border-color:var(--red)}
+.pstep.active .stepc{background:var(--bg);color:var(--red);border-color:var(--red);box-shadow:0 0 0 4px rgba(255,0,0,.12)}
+.steplbl{font-size:.7rem;text-align:center;color:var(--text2);font-weight:500;line-height:1.3}
+.pstep.active .steplbl{color:var(--red);font-weight:700}
+
+/* FEATURED */
+.fc{background:#0d0d0d;border-radius:var(--r);overflow:hidden;display:grid;grid-template-columns:1fr 1fr;margin-bottom:2rem;min-height:260px}
+@media(max-width:680px){.fc{grid-template-columns:1fr}}
+.fcc{padding:2rem 2.25rem;display:flex;flex-direction:column;justify-content:center}
+.fclbl{font-size:.72rem;font-weight:700;color:#ff6666;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.7rem}
+.fctitle{font-family:var(--fd);font-size:1.65rem;font-weight:800;color:#fff;line-height:1.2;margin-bottom:.65rem}
+.fcdesc{color:rgba(255,255,255,.55);font-size:.85rem;line-height:1.65;margin-bottom:1.35rem}
+.fcbtn{display:inline-flex;align-items:center;gap:7px;background:var(--red);color:#fff;padding:.6rem 1.35rem;border-radius:999px;font-weight:600;font-size:.85rem;border:none;cursor:pointer;transition:all var(--tr);width:fit-content;font-family:var(--fb)}
+.fcbtn:hover{background:var(--rd);transform:translateY(-1px)}
+.fcvis{background:linear-gradient(135deg,#1a0000,#330000);display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;overflow:hidden}
+.fcvis::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,0,0,.2),transparent 70%)}
+
+/* STATS ROW */
+.statsrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.875rem;margin-bottom:2rem}
+.statcard{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem;text-align:center}
+.statnum{font-family:var(--fd);font-size:1.875rem;font-weight:800;color:var(--red)}
+.statlbl{font-size:.76rem;color:var(--text2);margin-top:3px}
+
+/* LEVEL SECTION HEADERS */
+.lv-hdr{display:flex;align-items:center;gap:10px;margin:2rem 0 1.1rem}
+.lv-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.lv-name{font-family:var(--fd);font-size:1.1rem;font-weight:700;color:var(--text)}
+.lv-count{font-size:.78rem;color:var(--text2);font-weight:500}
+.lv-line{flex:1;height:1px;background:var(--border)}
+
+/* MODAL */
+.mo{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .2s;backdrop-filter:blur(4px)}
+.mo.open{opacity:1;pointer-events:all}
+.modal{background:var(--bg);border-radius:20px;width:100%;max-width:440px;padding:2.25rem;transform:translateY(20px) scale(.97);transition:all .25s cubic-bezier(.34,1.56,.64,1);position:relative;border:1px solid var(--border)}
+.mo.open .modal{transform:translateY(0) scale(1)}
+.mclose{position:absolute;top:1.1rem;right:1.1rem;background:var(--bg2);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--text2);display:flex;align-items:center;justify-content:center;transition:all var(--tr)}.mclose:hover{background:var(--rp);color:var(--red)}
+.mlogo{font-family:var(--fd);font-size:1.65rem;font-weight:800;text-align:center;margin-bottom:.35rem;color:var(--text)}.mlogo span{color:var(--red)}
+.msub{text-align:center;color:var(--text2);font-size:.84rem;margin-bottom:1.6rem}
+.fg{margin-bottom:.8rem}
+.fl{display:block;font-size:.78rem;font-weight:600;color:var(--text2);margin-bottom:.3rem}
+.fi{width:100%;padding:.65rem .95rem;border:1.5px solid var(--border2);border-radius:var(--rs);font-family:var(--fb);font-size:.88rem;color:var(--text);outline:none;transition:border-color var(--tr),box-shadow var(--tr);background:var(--bg2)}
+.fi:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,0,0,.1);background:var(--bg)}
+.fi::placeholder{color:var(--text3)}
+.fsub{width:100%;padding:.75rem;background:var(--red);color:#fff;border:none;border-radius:var(--rs);font-family:var(--fb);font-size:.92rem;font-weight:600;cursor:pointer;transition:all var(--tr);margin-top:.4rem}
+.fsub:hover{background:var(--rd);transform:translateY(-1px);box-shadow:0 4px 16px rgba(255,0,0,.3)}
+.mtog{text-align:center;margin-top:1.1rem;font-size:.82rem;color:var(--text2)}.mtog a{color:var(--red);font-weight:600;cursor:pointer}
+.divider{display:flex;align-items:center;gap:.875rem;margin:1.1rem 0;color:var(--text3);font-size:.78rem}.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.sobtn{width:100%;padding:.65rem;background:var(--bg2);border:1.5px solid var(--border);border-radius:var(--rs);font-family:var(--fb);font-size:.85rem;font-weight:500;cursor:pointer;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:.6rem;color:var(--text)}
+.sobtn:hover{border-color:var(--border2);background:var(--bg3)}
+
+/* VIDEO DETAIL MODAL */
+.vmo{position:fixed;inset:0;z-index:1500;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .22s;backdrop-filter:blur(8px)}
+.vmo.open{opacity:1;pointer-events:all}
+.vmbox{background:var(--bg);border-radius:18px;width:100%;max-width:680px;overflow:hidden;transform:scale(.95);transition:all .25s cubic-bezier(.34,1.56,.64,1);border:1px solid var(--border)}
+.vmo.open .vmbox{transform:scale(1)}
+.vmhdr{padding:1.1rem 1.35rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;justify-content:space-between;gap:.875rem}
+.vmtl{font-family:var(--fd);font-size:1rem;font-weight:700;flex:1;color:var(--text);line-height:1.35}
+.vmbody{padding:1.35rem}
+.vmmeta{display:flex;gap:.875rem;margin-bottom:.75rem;flex-wrap:wrap}
+.vmmi{font-size:.78rem;color:var(--text2);display:flex;align-items:center;gap:4px}
+.vmdesc{font-size:.85rem;color:var(--text2);line-height:1.68;margin-bottom:1.1rem}
+.vmtags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem}
+.vmactions{display:flex;gap:.65rem;flex-wrap:wrap}
+.vmabtn{padding:.6rem 1.25rem;border-radius:999px;font-family:var(--fb);font-size:.85rem;font-weight:600;cursor:pointer;transition:all var(--tr);text-decoration:none;display:inline-flex;align-items:center;gap:6px;border:none}
+.vmapri{background:var(--red);color:#fff}.vmapri:hover{background:var(--rd);transform:translateY(-1px)}
+.vmasec{background:var(--bg2);color:var(--text);border:1.5px solid var(--border)}.vmasec:hover{background:var(--bg3)}
+
+/* BOOKMARKS PAGE */
+.empty-state{text-align:center;padding:5rem 2rem;color:var(--text2)}
+.empty-icon{font-size:3.5rem;margin-bottom:1rem}
+.empty-state h3{font-family:var(--fd);font-size:1.4rem;font-weight:700;color:var(--text);margin-bottom:.5rem}
+
+/* PROGRESS PAGE */
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-bottom:2rem}
+.prog-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
+.prog-cat-name{font-family:var(--fd);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:.35rem;display:flex;align-items:center;gap:7px}
+.prog-nums{font-size:.8rem;color:var(--text2);margin-bottom:.875rem}
+.prog-bar{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:.5rem}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--red),#ff6666);border-radius:999px;transition:width .8s ease}
+.prog-pct{font-size:.78rem;font-weight:700;color:var(--red)}
+.watched-list{margin-top:1.25rem}
+.watched-item{display:flex;align-items:center;gap:.75rem;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.82rem;color:var(--text2)}
+.watched-item:last-child{border-bottom:none}
+.watched-item .wi-title{flex:1;color:var(--text);font-weight:500}
+.watched-item .wi-cat{font-size:.7rem;padding:2px 7px;border-radius:999px;background:var(--rp);color:var(--rd)}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.75rem;right:1.75rem;z-index:2000;background:var(--g900);color:#fff;padding:.8rem 1.1rem;border-radius:var(--rs);font-size:.84rem;font-weight:500;transform:translateY(90px);opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);max-width:300px;display:flex;align-items:center;gap:9px;box-shadow:var(--shm)}.toast.show{transform:translateY(0);opacity:1}
+[data-dark] .toast{background:#2a2a2a;border:1px solid var(--border)}
+
+/* SCROLL TOP */
+.stb{position:fixed;bottom:1.75rem;left:1.75rem;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shm);opacity:0;transform:translateY(10px);transition:all var(--tr);z-index:500;font-size:1rem}.stb.show{opacity:1;transform:translateY(0)}.stb:hover{background:var(--rd);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{background:#0a0a0a;color:rgba(255,255,255,.55);padding:2.75rem 1.5rem 2rem;margin-top:4rem}
+.ftinner{max-width:1400px;margin:0 auto}
+.fttop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;padding-bottom:1.75rem;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(max-width:768px){.fttop{grid-template-columns:1fr 1fr}}
+.ftlogo{font-family:var(--fd);font-size:1.55rem;font-weight:800;color:#fff;margin-bottom:.65rem}.ftlogo span{color:var(--red)}
+.ftdesc{font-size:.84rem;line-height:1.72;margin-bottom:.875rem}
+.ftcol-t{font-family:var(--fd);font-weight:700;color:#fff;font-size:.84rem;margin-bottom:.875rem}
+.ftlinks{list-style:none}.ftlinks li{margin-bottom:.45rem}.ftlinks a{color:rgba(255,255,255,.45);font-size:.82rem;text-decoration:none;transition:color var(--tr);cursor:pointer}.ftlinks a:hover{color:#ff6666}
+.ftbot{display:flex;justify-content:space-between;align-items:center;padding-top:1.35rem;flex-wrap:wrap;gap:.875rem;font-size:.76rem}
+.ft-social{display:flex;gap:.5rem}
+.ft-soc-btn{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all var(--tr)}.ft-soc-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+
+/* PAGE TOGGLE */
+.cp{display:none}.cp.active{display:block}
+
+/* SEARCH HIGHLIGHT */
+mark{background:rgba(255,0,0,.15);color:var(--red);border-radius:2px;padding:0 2px}
+
+/* NO RESULTS */
+.nores{text-align:center;padding:4rem 2rem;color:var(--text2)}.nores .ni{font-size:3rem;margin-bottom:1rem}.nores h3{font-family:var(--fd);color:var(--text);margin-bottom:.5rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.vcard{animation:fadeUp .35s ease both}
+.vcard:nth-child(1){animation-delay:.04s}.vcard:nth-child(2){animation-delay:.08s}.vcard:nth-child(3){animation-delay:.12s}.vcard:nth-child(4){animation-delay:.16s}.vcard:nth-child(5){animation-delay:.2s}.vcard:nth-child(6){animation-delay:.24s}.vcard:nth-child(7){animation-delay:.28s}.vcard:nth-child(8){animation-delay:.32s}.vcard:nth-child(9){animation-delay:.36s}
+
+/* RESPONSIVE */
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}}
+.thumb-bg-1{background:linear-gradient(135deg,#1a1a2e,#16213e)}
+.thumb-bg-2{background:linear-gradient(135deg,#0f3460,#533483)}
+.thumb-bg-3{background:linear-gradient(135deg,#e94560,#0f3460)}
+.thumb-bg-4{background:linear-gradient(135deg,#2d6a4f,#1b4332)}
+.thumb-bg-5{background:linear-gradient(135deg,#6a0572,#ab2786)}
+.thumb-bg-6{background:linear-gradient(135deg,#f77f00,#d62828)}
+.thumb-bg-7{background:linear-gradient(135deg,#005c97,#363795)}
+.thumb-bg-8{background:linear-gradient(135deg,#1a1a1a,#444)}
+.thumb-bg-9{background:linear-gradient(135deg,#134e5e,#71b280)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showHome();return false">pro<span>X</span>pertise</a>
+  <div class="nav-search">
+    <button class="sico" onclick="doSearch()">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    </button>
+    <input id="si" type="text" placeholder="Search videos, channels, topics..." onkeydown="if(event.key==='Enter')doSearch()">
+    <button class="sico" id="clearSrch" onclick="clearSearch()" style="display:none">✕</button>
+  </div>
+  <div class="nav-right">
+    <button class="icon-btn" onclick="toggleDark()" id="darkBtn" title="Toggle dark mode">🌙</button>
+    <button class="icon-btn" onclick="switchCat('bookmarks',document.querySelector('[data-cat=bookmarks]'))" title="Bookmarks">🔖</button>
+    <button class="icon-btn" onclick="switchCat('progress',document.querySelector('[data-cat=progress]'))" title="My Progress">📊</button>
+    <button class="btn btn-o" id="loginBtn" onclick="openModal('login')">Login</button>
+    <button class="btn btn-r" id="signupBtn" onclick="openModal('signup')">Sign Up</button>
+    <div class="avatar-wrap" id="avWrap" style="display:none">
+      <button class="av-btn" id="avBtn" onclick="toggleDD()">U</button>
+      <div class="udd" id="udd">
+        <div class="ddhdr"><div class="ddname" id="ddName">User</div><div class="ddemail" id="ddEmail">user@email.com</div></div>
+        <div class="ddi" onclick="switchCat('progress',null)">📊 My Progress</div>
+        <div class="ddi" onclick="switchCat('bookmarks',null)">🔖 Bookmarks</div>
+        <div class="ddi">⚙️ Settings</div>
+        <div class="dd-sep"></div>
+        <div class="ddi danger" onclick="logout()">🚪 Sign Out</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="heroSec">
+<section class="hero">
+  <div class="hero-badge">🔴 <b>500+</b> curated YouTube resources — structured for every level</div>
+  <h1>Master Any Skill With<br><em>YouTube's Best</em></h1>
+  <p>Handpicked videos organized into structured learning paths. From absolute beginner to industry professional — we curate, you conquer.</p>
+  <div class="hero-btns">
+    <button class="bhp" onclick="scrollTo({top:document.getElementById('catTabsEl').offsetTop-10,behavior:'smooth'})">🚀 Start Learning</button>
+    <button class="bhs" onclick="openModal('signup')">Create Free Account</button>
+  </div>
+  <div class="hero-stats">
+    <div class="hs-stat"><div class="hs-n">500<span>+</span></div><div class="hs-l">Curated Videos</div></div>
+    <div class="hs-stat"><div class="hs-n">3<span>+</span></div><div class="hs-l">Categories</div></div>
+    <div class="hs-stat"><div class="hs-n">12<span>+</span></div><div class="hs-l">Learning Paths</div></div>
+    <div class="hs-stat"><div class="hs-n">100<span>%</span></div><div class="hs-l">Free Resources</div></div>
+  </div>
+</section>
+</div>
+
+<!-- CAT TABS -->
+<div class="cat-tabs" id="catTabsEl">
+  <div class="cti">
+    <button class="ctab active" data-cat="all" onclick="switchCat('all',this)">🏠 All</button>
+    <button class="ctab" data-cat="coding" onclick="switchCat('coding',this)">💻 Coding</button>
+    <button class="ctab" data-cat="animation" onclick="switchCat('animation',this)">🎨 Animation</button>
+    <button class="ctab" data-cat="videoediting" onclick="switchCat('videoediting',this)">🎬 Video Editing</button>
+    <button class="ctab" data-cat="bookmarks" onclick="switchCat('bookmarks',this)">🔖 Bookmarks</button>
+    <button class="ctab" data-cat="progress" onclick="switchCat('progress',this)">📊 Progress</button>
+    <button class="ctab" data-cat="coming" onclick="switchCat('coming',this)">➕ More Soon</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="wrap" style="padding-top:2rem;padding-bottom:1rem">
+
+<!-- ALL PAGE -->
+<div class="cp active" id="page-all">
+  <div class="fc">
+    <div class="fcc">
+      <div class="fclbl">🔥 Featured Path</div>
+      <div class="fctitle">Full-Stack Dev<br>Roadmap 2025</div>
+      <div class="fcdesc">42 handpicked videos — HTML→CSS→JS→React→Node.js→Databases→DevOps. The most complete structured path on the platform.</div>
+      <button class="fcbtn" onclick="switchCat('coding',document.querySelector('[data-cat=coding]'))">Explore Path →</button>
+    </div>
+    <div class="fcvis">🚀</div>
+  </div>
+  <div class="statsrow">
+    <div class="statcard"><div class="statnum" id="st-videos">0</div><div class="statlbl">Curated Videos</div></div>
+    <div class="statcard"><div class="statnum" id="st-watched">0</div><div class="statlbl">Videos Watched</div></div>
+    <div class="statcard"><div class="statnum" id="st-bm">0</div><div class="statlbl">Bookmarks</div></div>
+    <div class="statcard"><div class="statnum" id="st-cats">3</div><div class="statlbl">Categories</div></div>
+  </div>
+  <section class="sec"><div class="sec-hdr"><div class="sec-title">💻 Coding <span class="sec-badge">Top Picks</span></div><button class="see-all" onclick="switchCat('coding',document.querySelector('[data-cat=coding]'))">See all →</button></div><div class="vgrid" id="hp-coding"></div></section>
+  <section class="sec"><div class="sec-hdr"><div class="sec-title">🎨 Animation <span class="sec-badge">Top Picks</span></div><button class="see-all" onclick="switchCat('animation',document.querySelector('[data-cat=animation]'))">See all →</button></div><div class="vgrid" id="hp-animation"></div></section>
+  <section class="sec"><div class="sec-hdr"><div class="sec-title">🎬 Video Editing <span class="sec-badge">Top Picks</span></div><button class="see-all" onclick="switchCat('videoediting',document.querySelector('[data-cat=videoediting]'))">See all →</button></div><div class="vgrid" id="hp-videoediting"></div></section>
+</div>
+
+<!-- CODING PAGE -->
+<div class="cp" id="page-coding">
+  <div id="coding-content"></div>
+</div>
+
+<!-- ANIMATION PAGE -->
+<div class="cp" id="page-animation">
+  <div id="animation-content"></div>
+</div>
+
+<!-- VIDEO EDITING PAGE -->
+<div class="cp" id="page-videoediting">
+  <div id="videoediting-content"></div>
+</div>
+
+<!-- BOOKMARKS PAGE -->
+<div class="cp" id="page-bookmarks">
+  <section class="sec">
+    <div class="sec-hdr"><div class="sec-title">🔖 My Bookmarks</div></div>
+    <div class="vgrid" id="bm-grid"></div>
+    <div class="empty-state" id="bm-empty" style="display:none"><div class="empty-icon">🔖</div><h3>No bookmarks yet</h3><p>Click the 🔖 icon on any video to save it here</p></div>
+  </section>
+</div>
+
+<!-- PROGRESS PAGE -->
+<div class="cp" id="page-progress">
+  <section class="sec">
+    <div class="sec-hdr"><div class="sec-title">📊 My Learning Progress</div></div>
+    <div class="prog-grid" id="prog-grid"></div>
+    <div class="sec-hdr" style="margin-top:1rem"><div class="sec-title">✅ Watch History</div></div>
+    <div id="history-list"></div>
+    <div class="empty-state" id="prog-empty" style="display:none"><div class="empty-icon">📊</div><h3>No progress yet</h3><p>Mark videos as watched to track your progress</p></div>
+  </section>
+</div>
+
+<!-- SEARCH PAGE -->
+<div class="cp" id="page-search">
+  <section class="sec">
+    <div class="sec-hdr"><div class="sec-title">🔍 Results <span id="sqLabel" style="font-weight:400;color:var(--text2);font-size:.95rem"></span></div></div>
+    <div class="filters" id="srch-filters"></div>
+    <div class="vgrid" id="srch-grid"></div>
+    <div class="nores" id="nores" style="display:none"><div class="ni">🔍</div><h3>No results found</h3><p>Try different keywords or browse our categories</p></div>
+  </section>
+</div>
+
+<!-- COMING SOON -->
+<div class="cp" id="page-coming">
+  <div style="text-align:center;padding:5rem 2rem">
+    <div style="font-size:4rem;margin-bottom:1.5rem">🔭</div>
+    <div style="font-family:var(--fd);font-size:2.25rem;font-weight:800;margin-bottom:.875rem;color:var(--text)">More Coming Soon</div>
+    <p style="color:var(--text2);max-width:460px;margin:0 auto 2rem;line-height:1.72">We're curating best resources for more creative & technical skills.</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <div style="background:var(--rp);color:var(--rd);padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600">🎨 UI/UX Design</div>
+      <div style="background:var(--rp);color:var(--rd);padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600">📊 Data Science</div>
+      <div style="background:var(--rp);color:var(--rd);padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600">🎵 Music Production</div>
+      <div style="background:var(--rp);color:var(--rd);padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600">📸 Photography</div>
+      <div style="background:var(--rp);color:var(--rd);padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600">🔐 Cybersecurity</div>
+      <div style="background:var(--rp);color:var(--rd);padding:.55rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:600">🤖 AI / Machine Learning</div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ftinner">
+    <div class="fttop">
+      <div>
+        <div class="ftlogo">pro<span>X</span>pertise</div>
+        <div class="ftdesc">The best structured YouTube learning paths in one place. We curate the internet's finest educational content so you can focus on learning.</div>
+        <div class="ft-social">
+          <button class="ft-soc-btn">𝕏</button>
+          <button class="ft-soc-btn">in</button>
+          <button class="ft-soc-btn">YT</button>
+          <button class="ft-soc-btn">ig</button>
+        </div>
+      </div>
+      <div>
+        <div class="ftcol-t">Categories</div>
+        <ul class="ftlinks">
+          <li><a onclick="switchCat('coding',document.querySelector('[data-cat=coding]'))">Coding</a></li>
+          <li><a onclick="switchCat('animation',document.querySelector('[data-cat=animation]'))">Animation</a></li>
+          <li><a onclick="switchCat('videoediting',document.querySelector('[data-cat=videoediting]'))">Video Editing</a></li>
+          <li><a onclick="switchCat('coming',null)">More Soon</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ftcol-t">Platform</div>
+        <ul class="ftlinks">
+          <li><a href="#">About</a></li>
+          <li><a href="#">How It Works</a></li>
+          <li><a href="#">Submit Resource</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ftcol-t">Account</div>
+        <ul class="ftlinks">
+          <li><a onclick="openModal('signup')">Sign Up Free</a></li>
+          <li><a onclick="openModal('login')">Login</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ftbot">
+      <div>© 2025 proXpertise — Made for learners worldwide</div>
+      <div>All video links belong to their respective YouTube channels</div>
+    </div>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="mo" id="authMo" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="mclose" onclick="closeModal()">✕</button>
+    <div id="loginF">
+      <div class="mlogo">pro<span>X</span>pertise</div>
+      <div class="msub">Welcome back! Sign in to continue.</div>
+      <button class="sobtn" onclick="socialLogin('Google')">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Continue with Google
+      </button>
+      <div class="divider">or sign in with email</div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" id="lEmail" placeholder="you@example.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="lPass" placeholder="Your password"></div>
+      <button class="fsub" onclick="handleLogin()">Sign In</button>
+      <div class="mtog">No account? <a onclick="switchMo('signup')">Sign up free</a></div>
+    </div>
+    <div id="signupF" style="display:none">
+      <div class="mlogo">pro<span>X</span>pertise</div>
+      <div class="msub">Join thousands of learners. It's free!</div>
+      <button class="sobtn" onclick="socialLogin('Google')">
+        <svg width="15" height="15" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        Sign up with Google
+      </button>
+      <div class="divider">or create account</div>
+      <div class="fg"><label class="fl">Full Name</label><input class="fi" type="text" id="sName" placeholder="Your name"></div>
+      <div class="fg"><label class="fl">Email</label><input class="fi" type="email" id="sEmail" placeholder="you@example.com"></div>
+      <div class="fg"><label class="fl">Password</label><input class="fi" type="password" id="sPass" placeholder="Min 6 characters"></div>
+      <button class="fsub" onclick="handleSignup()">Create Account</button>
+      <div class="mtog">Have account? <a onclick="switchMo('login')">Sign in</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO DETAIL MODAL -->
+<div class="vmo" id="vmo" onclick="if(event.target===this)closeVModal()">
+  <div class="vmbox">
+    <div class="vmhdr">
+      <div class="vmtl" id="vm-title"></div>
+      <button class="mclose" onclick="closeVModal()">✕</button>
+    </div>
+    <div class="vmbody">
+      <div class="vmmeta" id="vm-meta"></div>
+      <div class="vmdesc" id="vm-desc"></div>
+      <div class="vmtags" id="vm-tags"></div>
+      <div class="vmactions" id="vm-actions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="tIcon"></span><span id="tMsg"></span></div>
+<button class="stb" id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA — 100+ videos across 3 categories
+// ═══════════════════════════════════════════
+const DB = {
+  coding: {
+    title: "Coding", emoji: "💻",
+    roadmap: [
+      {label:"Web Basics",done:true},{label:"JavaScript",done:true,active:false},
+      {label:"Frameworks",done:false,active:true},{label:"Backend",done:false},
+      {label:"Databases",done:false},{label:"DevOps",done:false},{label:"System Design",done:false}
+    ],
+    beginner: [
+      {id:"c1",t:"HTML & CSS Full Course for Absolute Beginners",ch:"freeCodeCamp",views:"12.3M",dur:"11:00:00",tags:["HTML","CSS","Web"],thumb:"thumb-bg-1",e:"🌐",url:"https://www.youtube.com/watch?v=mU6anWqZJcc",desc:"The ultimate starting point for web development. Learn HTML structure and CSS styling from scratch, covering all major concepts needed to build your first website.",rating:4.9},
+      {id:"c2",t:"JavaScript Tutorial for Beginners – Full Course",ch:"Programming with Mosh",views:"9.8M",dur:"6:31:00",tags:["JavaScript","ES6","DOM"],thumb:"thumb-bg-2",e:"📜",url:"https://www.youtube.com/watch?v=W6NZfCO5SIk",desc:"Comprehensive JavaScript fundamentals: variables, functions, objects, arrays, DOM manipulation and more. The best first JS course available.",rating:4.9},
+      {id:"c3",t:"Git & GitHub Crash Course for Beginners",ch:"freeCodeCamp",views:"4.6M",dur:"1:08:00",tags:["Git","GitHub","Version Control"],thumb:"thumb-bg-3",e:"🔧",url:"https://www.youtube.com/watch?v=RGOj5yH7evk",desc:"Learn Git version control and GitHub collaboration from scratch. Essential for every developer — covers commits, branches, merging and pull requests.",rating:4.8},
+      {id:"c4",t:"CSS Flexbox Crash Course",ch:"Traversy Media",views:"3.1M",dur:"0:40:00",tags:["CSS","Flexbox","Layout"],thumb:"thumb-bg-4",e:"📐",url:"https://www.youtube.com/watch?v=3YW65K6LcIA",desc:"Master CSS Flexbox layout in this focused crash course. Learn to create responsive layouts with ease using modern CSS techniques.",rating:4.8},
+      {id:"c5",t:"CSS Grid – Full Course",ch:"freeCodeCamp",views:"2.8M",dur:"0:45:00",tags:["CSS","Grid","Responsive"],thumb:"thumb-bg-5",e:"⬛",url:"https://www.youtube.com/watch?v=t6CBKf8K_Ac",desc:"Learn CSS Grid Layout — the most powerful CSS layout system. Build complex, responsive page layouts that work across all devices.",rating:4.7},
+      {id:"c6",t:"Responsive Web Design – Full Course",ch:"freeCodeCamp",views:"2.1M",dur:"4:00:00",tags:["Responsive","HTML","CSS"],thumb:"thumb-bg-6",e:"📱",url:"https://www.youtube.com/watch?v=srvUrASNj0s",desc:"Build websites that look great on every screen size. Learn media queries, flexible layouts, and mobile-first design principles.",rating:4.7},
+      {id:"c7",t:"Python for Beginners – Full Course",ch:"Programming with Mosh",views:"15.2M",dur:"6:14:00",tags:["Python","Beginner","Programming"],thumb:"thumb-bg-7",e:"🐍",url:"https://www.youtube.com/watch?v=_uQrJ0TkZlc",desc:"The most watched Python beginner course. Learn Python syntax, data structures, functions, OOP and build real projects.",rating:4.9},
+      {id:"c8",t:"The Complete JavaScript Course – Module 1",ch:"Jonas Schmedtmann",views:"5.4M",dur:"2:00:00",tags:["JavaScript","Variables","Functions"],thumb:"thumb-bg-8",e:"✨",url:"https://www.youtube.com/watch?v=W6NZfCO5SIk",desc:"World-class JavaScript foundations. Clean code, best practices, and a deep understanding of how JavaScript works under the hood.",rating:4.9},
+    ],
+    intermediate: [
+      {id:"c9",t:"React JS Full Course – Complete Tutorial 2024",ch:"Dave Gray",views:"2.9M",dur:"9:00:00",tags:["React","Components","Hooks"],thumb:"thumb-bg-1",e:"⚛️",url:"https://www.youtube.com/watch?v=RVFAyFWO4go",desc:"The most comprehensive free React course. Covers JSX, props, state, hooks (useState, useEffect, useContext), React Router, and building real projects.",rating:4.9},
+      {id:"c10",t:"Node.js and Express.js – Full Course",ch:"freeCodeCamp",views:"3.3M",dur:"8:16:00",tags:["Node.js","Express","Backend"],thumb:"thumb-bg-2",e:"🟢",url:"https://www.youtube.com/watch?v=Oe421EPjeBE",desc:"Build backends with Node.js and Express. REST APIs, middleware, authentication, error handling and connecting to databases.",rating:4.8},
+      {id:"c11",t:"TypeScript Course for Beginners & Intermediate Devs",ch:"Academind",views:"2.1M",dur:"3:18:00",tags:["TypeScript","Types","OOP"],thumb:"thumb-bg-3",e:"🔷",url:"https://www.youtube.com/watch?v=BwuLxPH8IDs",desc:"Add type safety to your JavaScript. Types, interfaces, generics, decorators and integrating TypeScript into React and Node projects.",rating:4.8},
+      {id:"c12",t:"Next.js 14 Full Course – App Router & Server Components",ch:"Traversy Media",views:"1.2M",dur:"4:20:00",tags:["Next.js","React","SSR"],thumb:"thumb-bg-4",e:"▲",url:"https://www.youtube.com/watch?v=ZjAqacIC_3c",desc:"Build full-stack React apps with Next.js 14. App Router, Server Components, Server Actions, authentication and deployment.",rating:4.8},
+      {id:"c13",t:"MongoDB Full Course – Beginner to Advanced",ch:"freeCodeCamp",views:"1.7M",dur:"3:45:00",tags:["MongoDB","NoSQL","Database"],thumb:"thumb-bg-5",e:"🍃",url:"https://www.youtube.com/watch?v=-56x56UppqQ",desc:"Learn MongoDB from scratch: documents, collections, CRUD operations, aggregation pipeline, indexing and connecting to Node.js.",rating:4.7},
+      {id:"c14",t:"REST API Design Best Practices",ch:"Web Dev Simplified",views:"1.9M",dur:"1:15:00",tags:["REST","API","HTTP"],thumb:"thumb-bg-6",e:"🔌",url:"https://www.youtube.com/watch?v=7nm1pYuKAhY",desc:"Design professional REST APIs following industry best practices. Status codes, versioning, authentication, pagination and documentation.",rating:4.8},
+      {id:"c15",t:"SQL for Beginners – Complete Tutorial",ch:"freeCodeCamp",views:"4.1M",dur:"4:20:00",tags:["SQL","Database","MySQL"],thumb:"thumb-bg-7",e:"🗄️",url:"https://www.youtube.com/watch?v=HXV3zeQKqGY",desc:"Learn SQL from scratch. SELECT, WHERE, JOIN, GROUP BY, subqueries and designing relational databases for real applications.",rating:4.8},
+      {id:"c16",t:"Tailwind CSS Full Course 2024",ch:"Dave Gray",views:"920K",dur:"1:30:00",tags:["Tailwind","CSS","Utility"],thumb:"thumb-bg-8",e:"💨",url:"https://www.youtube.com/watch?v=lCxcTsOHrjo",desc:"Master Tailwind CSS utility-first framework. Rapid UI development, custom configurations, responsive design and component patterns.",rating:4.7},
+      {id:"c17",t:"JavaScript Async/Await – Complete Guide",ch:"Web Dev Simplified",views:"2.3M",dur:"0:20:00",tags:["JavaScript","Async","Promises"],thumb:"thumb-bg-9",e:"⏳",url:"https://www.youtube.com/watch?v=V_Kr9OSfDeU",desc:"Understand asynchronous JavaScript completely. Callbacks, promises, async/await, and error handling in async code.",rating:4.9},
+    ],
+    advanced: [
+      {id:"c18",t:"System Design Interview – Complete Guide",ch:"freeCodeCamp",views:"1.4M",dur:"1:12:00",tags:["System Design","Architecture","Scalability"],thumb:"thumb-bg-1",e:"🏗️",url:"https://www.youtube.com/watch?v=m8Icp_Cid5o",desc:"Ace your system design interviews. Learn load balancing, caching, databases, microservices, and how to design systems like YouTube or Twitter.",rating:4.8},
+      {id:"c19",t:"Docker & Kubernetes – Complete Course",ch:"TechWorld with Nana",views:"2.6M",dur:"3:30:00",tags:["Docker","Kubernetes","DevOps"],thumb:"thumb-bg-2",e:"🐋",url:"https://www.youtube.com/watch?v=bhBSlnQcq2k",desc:"Containerize applications with Docker and orchestrate them with Kubernetes. Microservices, CI/CD pipelines and cloud deployments.",rating:4.9},
+      {id:"c20",t:"Advanced JavaScript Concepts",ch:"Andrei Neagoie",views:"3.2M",dur:"4:00:00",tags:["JavaScript","Closures","Prototypes"],thumb:"thumb-bg-3",e:"🧠",url:"https://www.youtube.com/watch?v=WuhIX6GMyK8",desc:"Go deep into JavaScript. Closures, the event loop, prototypal inheritance, scope, functional programming and performance optimization.",rating:4.9},
+      {id:"c21",t:"Redis Crash Course – Caching & Sessions",ch:"Traversy Media",views:"730K",dur:"1:00:00",tags:["Redis","Caching","Backend"],thumb:"thumb-bg-4",e:"⚡",url:"https://www.youtube.com/watch?v=jgpVdJB2sKQ",desc:"Implement high-performance caching with Redis. Data structures, pub/sub, sessions, queues and integrating Redis with Node.js.",rating:4.7},
+      {id:"c22",t:"AWS Full Course – Cloud Fundamentals",ch:"freeCodeCamp",views:"2.0M",dur:"5:30:00",tags:["AWS","Cloud","DevOps"],thumb:"thumb-bg-5",e:"☁️",url:"https://www.youtube.com/watch?v=ulprqHHWlng",desc:"Learn Amazon Web Services from scratch. EC2, S3, Lambda, RDS, IAM and deploying real applications to production on AWS.",rating:4.7},
+      {id:"c23",t:"GraphQL Full Course – Beginner to Expert",ch:"freeCodeCamp",views:"870K",dur:"3:55:00",tags:["GraphQL","API","Apollo"],thumb:"thumb-bg-6",e:"🔗",url:"https://www.youtube.com/watch?v=ed8SzALpx1Q",desc:"Build flexible APIs with GraphQL. Schemas, queries, mutations, subscriptions, Apollo Server and integrating with React frontend.",rating:4.7},
+      {id:"c24",t:"Testing JavaScript – Jest & React Testing Library",ch:"Web Dev Simplified",views:"650K",dur:"1:30:00",tags:["Testing","Jest","TDD"],thumb:"thumb-bg-7",e:"🧪",url:"https://www.youtube.com/watch?v=FgnxcUQ5vho",desc:"Write professional tests for JavaScript and React. Unit tests, integration tests, mocking, TDD workflow and CI/CD integration.",rating:4.8},
+      {id:"c25",t:"Microservices Architecture – Full Course",ch:"freeCodeCamp",views:"980K",dur:"2:30:00",tags:["Microservices","Architecture","Node.js"],thumb:"thumb-bg-8",e:"🔬",url:"https://www.youtube.com/watch?v=oL6JBUk6tj0",desc:"Design and build microservices. Service communication, API gateways, event-driven architecture, message queues and deployment strategies.",rating:4.7},
+    ]
+  },
+  animation: {
+    title: "Animation", emoji: "🎨",
+    roadmap: [
+      {label:"Principles",active:true},{label:"2D Basics"},{label:"Software"},{label:"Character"},{label:"3D Intro"},{label:"Motion VFX"},{label:"Pro Work"}
+    ],
+    beginner: [
+      {id:"a1",t:"12 Principles of Animation – Full Explanation",ch:"Alan Becker",views:"6.1M",dur:"0:12:00",tags:["Principles","Theory","2D"],thumb:"thumb-bg-5",e:"🎬",url:"https://www.youtube.com/watch?v=haa7n3UGyDc",desc:"The foundational 12 principles established by Disney animators. Squash & stretch, anticipation, staging, easing and more — essential knowledge before touching any software.",rating:4.9},
+      {id:"a2",t:"Blender Beginner Tutorial – Donut Series Complete",ch:"Blender Guru",views:"11.4M",dur:"1:11:00",tags:["Blender","3D","Modeling"],thumb:"thumb-bg-4",e:"🍩",url:"https://www.youtube.com/watch?v=B0J27sf9N1Y",desc:"The internet's most famous 3D tutorial. Learn Blender by modeling a donut — covers modeling, texturing, lighting, rendering and animation basics.",rating:5.0},
+      {id:"a3",t:"Adobe Animate Full Course for Beginners 2024",ch:"Mike Murphy",views:"1.5M",dur:"2:15:00",tags:["Adobe Animate","2D","Frame-by-Frame"],thumb:"thumb-bg-6",e:"✏️",url:"https://www.youtube.com/watch?v=F7vJMJoLXV4",desc:"Master Adobe Animate from zero. Drawing tools, timeline, keyframes, tweens, symbols and exporting animations for web and video.",rating:4.6},
+      {id:"a4",t:"Procreate Animation Tutorial for Beginners",ch:"Holly Pixels",views:"2.3M",dur:"0:28:00",tags:["Procreate","iPad","2D"],thumb:"thumb-bg-7",e:"🖊️",url:"https://www.youtube.com/watch?v=P0HCGNeGbIw",desc:"Create beautiful hand-drawn animations on iPad with Procreate. Onion skinning, frame rate, looping and exporting for social media.",rating:4.7},
+      {id:"a5",t:"CSS Animation Tutorial – From Zero to Hero",ch:"Kevin Powell",views:"880K",dur:"1:05:00",tags:["CSS","Animation","Web"],thumb:"thumb-bg-8",e:"🌊",url:"https://www.youtube.com/watch?v=SgmNxE9lWcY",desc:"Animate websites with pure CSS. Transitions, keyframes, transforms, timing functions and creating smooth micro-interactions.",rating:4.8},
+      {id:"a6",t:"How to Animate Walk Cycles – 2D Basics",ch:"Alex Grigg",views:"1.1M",dur:"0:22:00",tags:["Walk Cycle","2D","Character"],thumb:"thumb-bg-9",e:"🚶",url:"https://www.youtube.com/watch?v=wKN-K5cBFiY",desc:"Understand and animate the walk cycle — the most fundamental animation exercise. Breaking down weight, timing and arcs step by step.",rating:4.7},
+    ],
+    intermediate: [
+      {id:"a7",t:"After Effects for Beginners – Complete Course 2024",ch:"Justin Odisho",views:"2.5M",dur:"3:44:00",tags:["After Effects","Motion","VFX"],thumb:"thumb-bg-1",e:"🌀",url:"https://www.youtube.com/watch?v=gFqBxQJmeBU",desc:"Get confident with Adobe After Effects. Compositions, keyframes, effects, masks, shape layers, text animations and motion graphics basics.",rating:4.8},
+      {id:"a8",t:"Character Rigging in Blender – Complete Tutorial",ch:"CG Geek",views:"1.0M",dur:"1:30:00",tags:["Rigging","Character","Blender"],thumb:"thumb-bg-2",e:"🤖",url:"https://www.youtube.com/watch?v=SBYb1YmaOMY",desc:"Rig a 3D character for animation in Blender. Armatures, weight painting, IK solvers, constraints and preparing your rig for animation.",rating:4.7},
+      {id:"a9",t:"Motion Graphics in After Effects – Masterclass",ch:"School of Motion",views:"780K",dur:"2:15:00",tags:["Motion Graphics","After Effects","Kinetic"],thumb:"thumb-bg-3",e:"📊",url:"https://www.youtube.com/watch?v=FbOe5-jIFVg",desc:"Create professional motion graphics for video and broadcast. Shape animations, text reveals, logo animations and building a real explainer video.",rating:4.8},
+      {id:"a10",t:"GSAP 3 Full Course – Web Animations",ch:"Ihatetomatoes",views:"520K",dur:"2:30:00",tags:["GSAP","ScrollTrigger","JavaScript"],thumb:"thumb-bg-4",e:"🧲",url:"https://www.youtube.com/watch?v=5RCLK7BvV5E",desc:"Animate websites like a pro with GSAP. Timelines, ScrollTrigger, morphSVG, text splitting and building award-winning web experiences.",rating:4.8},
+      {id:"a11",t:"Spine 2D Animation – Getting Started",ch:"Esotericsoftware",views:"430K",dur:"1:45:00",tags:["Spine","2D","Game Animation"],thumb:"thumb-bg-5",e:"🎮",url:"https://www.youtube.com/watch?v=NPQJ65kZEwk",desc:"Animate 2D characters for games using Spine. Skeleton setup, meshes, skins, state machines and exporting for Unity and Godot.",rating:4.6},
+      {id:"a12",t:"Blender Character Animation – Walk & Run Cycles",ch:"CG Cookie",views:"620K",dur:"1:20:00",tags:["Blender","Walk Cycle","Character"],thumb:"thumb-bg-6",e:"🏃",url:"https://www.youtube.com/watch?v=oFhDEkxv2RE",desc:"Animate convincing walk and run cycles in Blender. Timing, weight, overlapping action and using the NLA editor to combine animations.",rating:4.7},
+      {id:"a13",t:"Lottie Animations – From After Effects to Web",ch:"Design+Code",views:"290K",dur:"0:45:00",tags:["Lottie","After Effects","JSON"],thumb:"thumb-bg-7",e:"🔄",url:"https://www.youtube.com/watch?v=Jlz_rIB2Lrg",desc:"Export beautiful animations from After Effects as Lottie JSON files and embed them in websites and apps with perfect quality.",rating:4.6},
+    ],
+    advanced: [
+      {id:"a14",t:"Advanced After Effects – Compositing VFX",ch:"Film Riot",views:"950K",dur:"2:00:00",tags:["Compositing","VFX","Advanced"],thumb:"thumb-bg-4",e:"🔥",url:"https://www.youtube.com/watch?v=Rx0wVbB7lDs",desc:"Professional VFX compositing in After Effects. Greenscreen keying, camera tracking, particle systems, and realistic integration of CGI into live footage.",rating:4.8},
+      {id:"a15",t:"Blender Geometry Nodes Complete Masterclass",ch:"Default Cube",views:"800K",dur:"2:30:00",tags:["Geometry Nodes","Blender","Procedural"],thumb:"thumb-bg-5",e:"⚙️",url:"https://www.youtube.com/watch?v=52VxeH6VubU",desc:"Master procedural 3D creation with Geometry Nodes. Create complex animations and simulations driven by math and data, not manual keyframes.",rating:4.8},
+      {id:"a16",t:"Cinema 4D Motion Graphics – Advanced Techniques",ch:"EJ Hassenfratz",views:"540K",dur:"2:45:00",tags:["Cinema 4D","MoGraph","Effectors"],thumb:"thumb-bg-6",e:"💎",url:"https://www.youtube.com/watch?v=IiIv9J1XJIY",desc:"Push Cinema 4D's MoGraph module to the limit. Cloners, effectors, fields, dynamics and creating broadcast-quality motion graphics.",rating:4.7},
+      {id:"a17",t:"Houdini FX – Beginner to Intermediate",ch:"Steven Knipping",views:"680K",dur:"4:00:00",tags:["Houdini","FX","Procedural"],thumb:"thumb-bg-7",e:"🌊",url:"https://www.youtube.com/watch?v=M_Fy-LzNJVg",desc:"Enter the world of Houdini. Procedural modeling, VEX programming, rigid body dynamics, fluids and pyro simulations for film-level VFX.",rating:4.8},
+      {id:"a18",t:"Three.js Advanced Creative Coding",ch:"Bruno Simon",views:"410K",dur:"3:00:00",tags:["Three.js","WebGL","3D Web"],thumb:"thumb-bg-8",e:"🌐",url:"https://www.youtube.com/watch?v=_OwJV2xL8M8",desc:"Create stunning 3D web experiences with Three.js. Shaders, post-processing, physics, particles and building portfolio-worthy creative projects.",rating:4.9},
+      {id:"a19",t:"Rigging & Animation in Maya – Professional Workflow",ch:"CGMaster Academy",views:"360K",dur:"3:30:00",tags:["Maya","Rigging","Film"],thumb:"thumb-bg-9",e:"🎭",url:"https://www.youtube.com/watch?v=CKMy53jB79M",desc:"Industry-standard character rigging and animation in Maya. Facial rigging, muscle systems, motion capture cleanup and studio pipeline.",rating:4.7},
+    ]
+  },
+  videoediting: {
+    title: "Video Editing", emoji: "🎬",
+    roadmap: [
+      {label:"Foundations",active:true},{label:"Cuts & Pacing"},{label:"Color Grade"},{label:"Audio Mix"},{label:"VFX"},{label:"Workflow"},{label:"Pro Output"}
+    ],
+    beginner: [
+      {id:"v1",t:"Premiere Pro Full Tutorial – Absolute Beginners",ch:"Justin Odisho",views:"3.8M",dur:"2:26:00",tags:["Premiere Pro","Editing","Adobe"],thumb:"thumb-bg-1",e:"🎞️",url:"https://www.youtube.com/watch?v=Hls3Tp7JS8E",desc:"Start editing in Adobe Premiere Pro with confidence. Interface tour, importing footage, timeline basics, cuts, transitions and exporting your first video.",rating:4.8},
+      {id:"v2",t:"DaVinci Resolve – Complete Beginner Course",ch:"Casey Faris",views:"2.3M",dur:"4:00:00",tags:["DaVinci Resolve","Free","Editing"],thumb:"thumb-bg-2",e:"🎥",url:"https://www.youtube.com/watch?v=63Ln33O4p4c",desc:"Learn the professional free editing software DaVinci Resolve. Cut page, Edit page, Fusion and Fairlight basics — everything you need to start.",rating:4.8},
+      {id:"v3",t:"CapCut Editing Tutorial – Beginner to Advanced",ch:"ZachHambrick",views:"2.0M",dur:"0:45:00",tags:["CapCut","Mobile","Short-Form"],thumb:"thumb-bg-3",e:"📱",url:"https://www.youtube.com/watch?v=6YbqAsBTOKw",desc:"Master CapCut for stunning short-form content. Cuts, effects, transitions, AI features, text and captions for YouTube Shorts, TikTok and Reels.",rating:4.7},
+      {id:"v4",t:"iMovie Full Tutorial for Mac – All Features",ch:"Tech Talk America",views:"4.2M",dur:"0:55:00",tags:["iMovie","Mac","Beginner"],thumb:"thumb-bg-4",e:"🍎",url:"https://www.youtube.com/watch?v=DOKCGMNHvKE",desc:"Complete iMovie tutorial for Mac. Import, organize, trim, transitions, titles, music, color correction and sharing your finished video.",rating:4.6},
+      {id:"v5",t:"Basic Video Editing in Premiere – Cut Like a Pro",ch:"Peter McKinnon",views:"3.1M",dur:"0:18:00",tags:["Premiere","Cuts","Pacing"],thumb:"thumb-bg-5",e:"✂️",url:"https://www.youtube.com/watch?v=O6ERELse_QY",desc:"Learn the most important editing skill: cutting on rhythm and pacing. How professional editors make decisions about when and where to cut.",rating:4.9},
+      {id:"v6",t:"Free Music for YouTube Videos – No Copyright",ch:"NoCopyrightSounds",views:"2.9M",dur:"0:12:00",tags:["Music","Copyright","YouTube"],thumb:"thumb-bg-6",e:"🎵",url:"https://www.youtube.com/watch?v=4igQbxkpOzg",desc:"Where to find high-quality, copyright-free music for your videos. Overview of the best free music platforms for YouTube creators.",rating:4.5},
+    ],
+    intermediate: [
+      {id:"v7",t:"Color Grading in Premiere Pro – Complete Tutorial",ch:"Peter McKinnon",views:"3.6M",dur:"0:25:00",tags:["Color Grade","LUTs","Lumetri"],thumb:"thumb-bg-4",e:"🎨",url:"https://www.youtube.com/watch?v=cegbMqLLBhs",desc:"Grade your footage like a cinematographer. Lumetri Color panel, curves, color wheels, applying LUTs and creating a consistent look across your edit.",rating:4.9},
+      {id:"v8",t:"DaVinci Resolve Color Grading – Full Guide",ch:"Darren Mostyn",views:"1.4M",dur:"1:30:00",tags:["DaVinci","Color Science","Nodes"],thumb:"thumb-bg-5",e:"🌈",url:"https://www.youtube.com/watch?v=PNRuSBfQNPM",desc:"Professional color grading in DaVinci Resolve. Node workflow, primary corrections, secondaries, power windows, skin tones and matching shots.",rating:4.8},
+      {id:"v9",t:"Audio Editing & Sound Design for Video",ch:"Epidemic Sound",views:"920K",dur:"0:35:00",tags:["Audio","Sound Design","Mixing"],thumb:"thumb-bg-6",e:"🔊",url:"https://www.youtube.com/watch?v=q9sHiJANQEQ",desc:"Professional audio in your videos. Noise removal, EQ, compression, music mixing, sound effects and achieving broadcast-quality audio.",rating:4.7},
+      {id:"v10",t:"Cinematic Transitions Tutorial – Premiere Pro",ch:"Cinecom",views:"2.4M",dur:"0:20:00",tags:["Transitions","Cinematic","Effects"],thumb:"thumb-bg-7",e:"✨",url:"https://www.youtube.com/watch?v=6UE9SdcWc-Y",desc:"Create stunning cinematic transitions. Whip pans, zoom transitions, light leaks, glitch effects and seamless cuts that impress every viewer.",rating:4.8},
+      {id:"v11",t:"Premiere Pro Advanced Editing Workflow",ch:"Valentina Rachel",views:"780K",dur:"1:00:00",tags:["Workflow","Premiere","Proxy"],thumb:"thumb-bg-8",e:"⚡",url:"https://www.youtube.com/watch?v=gPDdCeT7V8g",desc:"Work faster and smarter in Premiere Pro. Proxy workflow, keyboard shortcuts, multicam editing, auto-reframe and exporting for every platform.",rating:4.7},
+      {id:"v12",t:"YouTube Video Editing – Creator's Workflow",ch:"Think Media",views:"1.2M",dur:"0:50:00",tags:["YouTube","Creator","Workflow"],thumb:"thumb-bg-9",e:"📡",url:"https://www.youtube.com/watch?v=0r5C8LMMJ3c",desc:"Complete video production workflow for YouTube creators. Pre-production planning, efficient editing, thumbnails and SEO optimization.",rating:4.7},
+      {id:"v13",t:"After Effects Motion Tracking – Intermediate Guide",ch:"Surfaced Studio",views:"1.1M",dur:"0:30:00",tags:["After Effects","Tracking","VFX"],thumb:"thumb-bg-1",e:"🎯",url:"https://www.youtube.com/watch?v=GdBqHugtUzQ",desc:"Track motion in footage and attach text, graphics or VFX elements. Point tracking, planar tracking and camera tracking in After Effects.",rating:4.7},
+    ],
+    advanced: [
+      {id:"v14",t:"Advanced DaVinci Resolve – HDR & Film Emulation",ch:"Cullen Kelly",views:"580K",dur:"2:00:00",tags:["HDR","Film Look","DaVinci"],thumb:"thumb-bg-1",e:"🎞️",url:"https://www.youtube.com/watch?v=MVkP4JnHIDg",desc:"Achieve cinematic film looks in DaVinci Resolve. HDR grading, film emulation, grain, halation and building looks used in actual film productions.",rating:4.8},
+      {id:"v15",t:"VFX Greenscreen & Compositing – Professional Workflow",ch:"Film Riot",views:"1.0M",dur:"1:15:00",tags:["VFX","Greenscreen","Compositing"],thumb:"thumb-bg-2",e:"🎭",url:"https://www.youtube.com/watch?v=KH6WlXnbM6U",desc:"Professional greenscreen keying and compositing. Chroma key setup, edge treatment, colour matching, shadows and seamless VFX integration.",rating:4.7},
+      {id:"v16",t:"Premiere Pro Multi-Camera Editing & Live Events",ch:"Larry Jordan",views:"430K",dur:"1:20:00",tags:["Multicam","Live","Premiere"],thumb:"thumb-bg-3",e:"📷",url:"https://www.youtube.com/watch?v=GhTJn1L1Smo",desc:"Edit multi-camera shoots and live event footage efficiently. Sync, switch cameras, adjust timing and deliver polished multi-cam productions.",rating:4.6},
+      {id:"v17",t:"Documentary Editing Masterclass – Storytelling",ch:"Oscar Nominated Editors",views:"350K",dur:"2:30:00",tags:["Documentary","Storytelling","Narrative"],thumb:"thumb-bg-4",e:"📽️",url:"https://www.youtube.com/watch?v=XRaF3-4kY0I",desc:"Edit documentary and narrative content like a film professional. Story structure, interview technique, b-roll pacing and emotional arc construction.",rating:4.8},
+      {id:"v18",t:"Fusion VFX in DaVinci Resolve – Advanced",ch:"Casey Faris",views:"480K",dur:"1:45:00",tags:["Fusion","DaVinci","Node VFX"],thumb:"thumb-bg-5",e:"🔬",url:"https://www.youtube.com/watch?v=vA0j4gBl9Og",desc:"Node-based VFX compositing inside DaVinci Resolve's Fusion page. 3D compositing, particle systems, rotoscoping and custom tool building.",rating:4.7},
+      {id:"v19",t:"Color Science for Cinematographers & Editors",ch:"Cullen Kelly",views:"310K",dur:"1:15:00",tags:["Color Science","LUT","Gamma"],thumb:"thumb-bg-6",e:"🌡️",url:"https://www.youtube.com/watch?v=h9FcqrvKFBE",desc:"Understand color science at a deep level. Color spaces, gamma curves, log footage, LUT creation and ensuring consistency from camera to delivery.",rating:4.8},
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let state = {
+  bookmarks: JSON.parse(localStorage.getItem('px_bm') || '[]'),
+  watched:   JSON.parse(localStorage.getItem('px_wd') || '[]'),
+  user:      JSON.parse(localStorage.getItem('px_user') || 'null'),
+  dark:      localStorage.getItem('px_dark') === '1',
+  filters:   { cat: 'all', level: 'all', sort: 'default' }
+};
+
+function saveState() {
+  localStorage.setItem('px_bm', JSON.stringify(state.bookmarks));
+  localStorage.setItem('px_wd', JSON.stringify(state.watched));
+  if(state.user) localStorage.setItem('px_user', JSON.stringify(state.user));
+}
+
+// ═══════════════════════════════════════════
+// DARK MODE
+// ═══════════════════════════════════════════
+function toggleDark() {
+  state.dark = !state.dark;
+  applyDark();
+  localStorage.setItem('px_dark', state.dark ? '1' : '0');
+}
+function applyDark() {
+  if(state.dark) { document.body.setAttribute('data-dark',''); document.getElementById('darkBtn').textContent = '☀️'; }
+  else { document.body.removeAttribute('data-dark'); document.getElementById('darkBtn').textContent = '🌙'; }
+}
+
+// ═══════════════════════════════════════════
+// CARD RENDERER
+// ═══════════════════════════════════════════
+function lvClass(l){ return l==='beginner'?'lv-b':l==='intermediate'?'lv-i':'lv-a'; }
+function lvLabel(l){ return l.charAt(0).toUpperCase()+l.slice(1); }
+
+function makeCard(v, level, searchQ) {
+  const bm = state.bookmarks.includes(v.id);
+  const wd = state.watched.includes(v.id);
+  const stars = '★'.repeat(Math.floor(v.rating)) + (v.rating % 1 >= 0.5 ? '½' : '');
+  let title = v.t;
+  if(searchQ) title = title.replace(new RegExp(`(${searchQ})`, 'gi'), '<mark>$1</mark>');
+  const tags = v.tags.slice(0,2).map(t=>`<span class="tag">${t}</span>`).join('');
+  return `<div class="vcard${bm?' bookmarked':''}" id="card-${v.id}" onclick="openVideoModal('${v.id}','${level}')">
+    <div class="vthumb ${v.thumb}">
+      <div class="tph">${v.e}</div>
+      <div class="play-ov"><div class="play-ico"></div></div>
+      <span class="tlvl ${lvClass(level)}">${lvLabel(level)}</span>
+      <span class="tdur">${v.dur}</span>
+      <button class="tbm" onclick="toggleBm(event,'${v.id}')">${bm?'🔖':'🔖'}</button>
+    </div>
+    <div class="vinfo">
+      <div class="vtitle">${title}</div>
+      <div class="vmeta"><span class="ch">${v.ch}</span><span class="dot"></span><span>${v.views} views</span>${wd?'<span style="color:#22c55e;font-size:.7rem">✓ Watched</span>':''}</div>
+      <div class="vtags">${tags}</div>
+      <div class="vrating"><span class="stars">${stars}</span> <span>${v.rating}</span></div>
+    </div>
+  </div>`;
+}
+
+function lvSection(cat, level, vids, id) {
+  const dotC = level==='beginner'?'#22c55e':level==='intermediate'?'#f59e0b':'var(--red)';
+  const count = vids.length;
+  return `<div class="lv-hdr"><div class="lv-dot" style="background:${dotC}"></div><div class="lv-name">${lvLabel(level)}</div><span class="lv-count">${count} videos</span><div class="lv-line"></div></div><div class="vgrid" id="${id}">${vids.map(v=>makeCard(v,level)).join('')}</div>`;
+}
+
+// ═══════════════════════════════════════════
+// CATEGORY PAGES
+// ═══════════════════════════════════════════
+function buildCatPage(catKey) {
+  const cat = DB[catKey];
+  const el = document.getElementById(catKey+'-content');
+  if(!el) return;
+  // Path
+  const steps = cat.roadmap.map((s,i) => {
+    const cls = s.done ? 'pstep done' : s.active ? 'pstep active' : 'pstep';
+    return `<div class="${cls}"><div class="stepc">${s.done?'✓':(i+1)}</div><div class="steplbl">${s.label}</div></div>`;
+  }).join('');
+  const pct = Math.round((cat.roadmap.filter(s=>s.done).length / cat.roadmap.length)*100);
+  const total = cat.beginner.length + cat.intermediate.length + cat.advanced.length;
+  // Filters
+  const filterBar = `<div class="filters" id="flt-${catKey}">
+    <span class="filter-lbl">Level:</span>
+    <button class="fchip active" data-fcat="${catKey}" data-flvl="all" onclick="applyFilter('${catKey}','all',this)">All (${total})</button>
+    <button class="fchip" data-fcat="${catKey}" data-flvl="beginner" onclick="applyFilter('${catKey}','beginner',this)">🟢 Beginner (${cat.beginner.length})</button>
+    <button class="fchip" data-fcat="${catKey}" data-flvl="intermediate" onclick="applyFilter('${catKey}','intermediate',this)">🟡 Intermediate (${cat.intermediate.length})</button>
+    <button class="fchip" data-fcat="${catKey}" data-flvl="advanced" onclick="applyFilter('${catKey}','advanced',this)">🔴 Advanced (${cat.advanced.length})</button>
+    <select class="sort-sel" onchange="applySort('${catKey}',this.value)">
+      <option value="default">Sort: Default</option>
+      <option value="views">Most Viewed</option>
+      <option value="rating">Top Rated</option>
+      <option value="duration">Duration</option>
+    </select>
+  </div>`;
+
+  el.innerHTML = `
+    <div class="sec-hdr"><div class="sec-title">${cat.emoji} ${cat.title}</div></div>
+    <div class="path-box">
+      <div class="path-hdr">
+        <div class="path-tl">🗺️ Learning Roadmap</div>
+        <div class="pbar-wrap"><span style="font-size:.76rem;color:var(--text2)">Progress</span><div class="pbar"><div class="pfill" style="width:${pct}%"></div></div><span class="ppct">${pct}%</span></div>
+      </div>
+      <div class="psteps">${steps}</div>
+    </div>
+    ${filterBar}
+    <div id="cat-sections-${catKey}">
+      ${lvSection(catKey,'beginner',cat.beginner,`grid-${catKey}-beg`)}
+      ${lvSection(catKey,'intermediate',cat.intermediate,`grid-${catKey}-int`)}
+      ${lvSection(catKey,'advanced',cat.advanced,`grid-${catKey}-adv`)}
+    </div>`;
+}
+
+function applyFilter(catKey, level, btn) {
+  document.querySelectorAll(`[data-fcat="${catKey}"]`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cat = DB[catKey];
+  const all = level === 'all';
+  const begSec = document.getElementById(`grid-${catKey}-beg`)?.closest('.lv-hdr')?.nextSibling;
+
+  // Show/hide level sections
+  ['beg','int','adv'].forEach(l => {
+    const lvMap = {beg:'beginner',int:'intermediate',adv:'advanced'};
+    const lvlName = lvMap[l];
+    const grid = document.getElementById(`grid-${catKey}-${l}`);
+    if(!grid) return;
+    const hdr = grid.previousElementSibling;
+    const show = all || level === lvlName;
+    if(hdr) hdr.style.display = show ? 'flex' : 'none';
+    grid.style.display = show ? 'grid' : 'none';
+  });
+}
+
+function applySort(catKey, sortBy) {
+  const cat = DB[catKey];
+  const viewsNum = v => parseFloat(v.views.replace(/[^0-9.]/g,'')) * (v.views.includes('M')?1000000:v.views.includes('K')?1000:1);
+  const durSec = v => { const p=v.dur.split(':').map(Number); return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1]; };
+
+  ['beginner','intermediate','advanced'].forEach((level,i) => {
+    const gridId = `grid-${catKey}-${['beg','int','adv'][i]}`;
+    const grid = document.getElementById(gridId);
+    if(!grid) return;
+    let vids = [...cat[level]];
+    if(sortBy==='views') vids.sort((a,b)=>viewsNum(b)-viewsNum(a));
+    else if(sortBy==='rating') vids.sort((a,b)=>b.rating-a.rating);
+    else if(sortBy==='duration') vids.sort((a,b)=>durSec(b)-durSec(a));
+    grid.innerHTML = vids.map(v=>makeCard(v,level)).join('');
+  });
+}
+
+// ═══════════════════════════════════════════
+// HOMEPAGE GRIDS
+// ═══════════════════════════════════════════
+function buildHomepage() {
+  ['coding','animation','videoediting'].forEach(cat => {
+    const el = document.getElementById(`hp-${cat}`);
+    if(!el) return;
+    const vids = DB[cat].beginner.slice(0,3);
+    el.innerHTML = vids.map(v=>makeCard(v,'beginner')).join('');
+  });
+  // Stats
+  const total = Object.values(DB).reduce((s,c)=>s+c.beginner.length+c.intermediate.length+c.advanced.length,0);
+  document.getElementById('st-videos').textContent = total;
+  document.getElementById('st-watched').textContent = state.watched.length;
+  document.getElementById('st-bm').textContent = state.bookmarks.length;
+}
+
+// ═══════════════════════════════════════════
+// NAV SWITCHING
+// ═══════════════════════════════════════════
+function switchCat(cat, btn) {
+  document.querySelectorAll('.ctab').forEach(t=>t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  else { const t=document.querySelector(`[data-cat="${cat}"]`); if(t)t.classList.add('active'); }
+  document.querySelectorAll('.cp').forEach(p=>p.classList.remove('active'));
+  const pg = document.getElementById('page-'+cat);
+  if(pg) { pg.classList.add('active'); pg.scrollIntoView({behavior:'smooth',block:'start'}); }
+
+  if(cat==='bookmarks') renderBookmarks();
+  if(cat==='progress') renderProgress();
+  window.scrollTo({top:document.getElementById('catTabsEl').offsetTop-70,behavior:'smooth'});
+}
+
+function showHome() {
+  switchCat('all', document.querySelector('[data-cat=all]'));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ═══════════════════════════════════════════
+// BOOKMARKS
+// ═══════════════════════════════════════════
+function toggleBm(e, id) {
+  e.stopPropagation();
+  const idx = state.bookmarks.indexOf(id);
+  if(idx === -1) { state.bookmarks.push(id); showToast('🔖','Bookmarked!'); }
+  else { state.bookmarks.splice(idx,1); showToast('🗑️','Removed from bookmarks'); }
+  // Update card UI
+  const card = document.getElementById('card-'+id);
+  if(card) card.classList.toggle('bookmarked', state.bookmarks.includes(id));
+  saveState();
+  updateStats();
+}
+
+function renderBookmarks() {
+  const grid = document.getElementById('bm-grid');
+  const empty = document.getElementById('bm-empty');
+  if(state.bookmarks.length === 0) { grid.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  const cards = [];
+  state.bookmarks.forEach(id => {
+    for(const cat of Object.values(DB)) {
+      for(const level of ['beginner','intermediate','advanced']) {
+        const v = cat[level].find(x=>x.id===id);
+        if(v) { cards.push(makeCard(v,level)); break; }
+      }
+    }
+  });
+  grid.innerHTML = cards.join('');
+}
+
+// ═══════════════════════════════════════════
+// PROGRESS
+// ═══════════════════════════════════════════
+function markWatched(id) {
+  if(!state.watched.includes(id)) {
+    state.watched.push(id);
+    saveState();
+    showToast('✅','Marked as watched!');
+    updateStats();
+  }
+}
+
+function renderProgress() {
+  const pg = document.getElementById('prog-grid');
+  const histEl = document.getElementById('history-list');
+  const emptyEl = document.getElementById('prog-empty');
+
+  let html = '';
+  Object.entries(DB).forEach(([key,cat]) => {
+    const all = [...cat.beginner, ...cat.intermediate, ...cat.advanced];
+    const done = all.filter(v=>state.watched.includes(v.id)).length;
+    const pct = all.length ? Math.round((done/all.length)*100) : 0;
+    html += `<div class="prog-card">
+      <div class="prog-cat-name">${cat.emoji} ${cat.title}</div>
+      <div class="prog-nums">${done} / ${all.length} videos watched</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-pct">${pct}% complete</div>
+    </div>`;
+  });
+  pg.innerHTML = html;
+
+  // History
+  if(state.watched.length === 0) { histEl.innerHTML=''; emptyEl.style.display='block'; return; }
+  emptyEl.style.display='none';
+  let hist = '';
+  state.watched.slice().reverse().forEach(id => {
+    for(const [key,cat] of Object.entries(DB)) {
+      for(const level of ['beginner','intermediate','advanced']) {
+        const v = cat[level].find(x=>x.id===id);
+        if(v) {
+          hist += `<div class="watched-item"><span>✅</span><span class="wi-title">${v.t}</span><span class="wi-cat">${cat.emoji} ${level}</span></div>`;
+          break;
+        }
+      }
+    }
+  });
+  histEl.innerHTML = `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:1rem">${hist}</div>`;
+}
+
+function updateStats() {
+  const el1 = document.getElementById('st-watched');
+  const el2 = document.getElementById('st-bm');
+  if(el1) el1.textContent = state.watched.length;
+  if(el2) el2.textContent = state.bookmarks.length;
+}
+
+// ═══════════════════════════════════════════
+// VIDEO DETAIL MODAL
+// ═══════════════════════════════════════════
+function openVideoModal(id, level) {
+  let v, catKey;
+  outer: for(const [key,cat] of Object.entries(DB)) {
+    for(const lvl of ['beginner','intermediate','advanced']) {
+      const found = cat[lvl].find(x=>x.id===id);
+      if(found) { v=found; catKey=key; level=lvl; break outer; }
+    }
+  }
+  if(!v) return;
+
+  document.getElementById('vm-title').textContent = v.t;
+  document.getElementById('vm-meta').innerHTML = `
+    <div class="vmmi">📺 ${v.ch}</div>
+    <div class="vmmi">👁️ ${v.views}</div>
+    <div class="vmmi">⏱️ ${v.dur}</div>
+    <div class="vmmi">⭐ ${v.rating}</div>
+    <div class="vmmi"><span class="tlvl ${lvClass(level)}" style="position:static">${lvLabel(level)}</span></div>`;
+  document.getElementById('vm-desc').textContent = v.desc;
+  document.getElementById('vm-tags').innerHTML = v.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+  const bm = state.bookmarks.includes(v.id);
+  const wd = state.watched.includes(v.id);
+  document.getElementById('vm-actions').innerHTML = `
+    <a class="vmabtn vmapri" href="${v.url}" target="_blank" rel="noopener">▶ Watch on YouTube</a>
+    <button class="vmabtn vmasec" onclick="toggleBm(event,'${v.id}');renderVmBmBtn('${v.id}')">${bm?'🔖 Bookmarked':'🔖 Bookmark'}</button>
+    <button class="vmabtn vmasec" id="vm-wd-btn" onclick="markWatched('${v.id}');this.textContent='✅ Watched';this.disabled=true">${wd?'✅ Watched':'✓ Mark Watched'}</button>`;
+  document.getElementById('vmo').classList.add('open');
+}
+
+function renderVmBmBtn(id) {
+  const bm = state.bookmarks.includes(id);
+  const btn = document.querySelector('#vm-actions .vmasec');
+  if(btn) btn.textContent = bm ? '🔖 Bookmarked' : '🔖 Bookmark';
+}
+
+function closeVModal() { document.getElementById('vmo').classList.remove('open'); }
+
+// ═══════════════════════════════════════════
+// SEARCH
+// ═══════════════════════════════════════════
+function doSearch() {
+  const q = document.getElementById('si').value.trim();
+  if(!q) return;
+  document.getElementById('clearSrch').style.display = 'block';
+
+  const all = [];
+  Object.entries(DB).forEach(([key,cat]) => {
+    ['beginner','intermediate','advanced'].forEach(lvl => {
+      cat[lvl].forEach(v => all.push({...v, catKey:key, level:lvl}));
+    });
+  });
+
+  const ql = q.toLowerCase();
+  const results = all.filter(v =>
+    v.t.toLowerCase().includes(ql) ||
+    v.ch.toLowerCase().includes(ql) ||
+    v.tags.some(t=>t.toLowerCase().includes(ql)) ||
+    v.catKey.includes(ql)
+  );
+
+  switchCat('search', null);
+  document.getElementById('sqLabel').textContent = `for "${q}" — ${results.length} result${results.length!==1?'s':''}`;
+
+  const grid = document.getElementById('srch-grid');
+  const nores = document.getElementById('nores');
+
+  if(!results.length) { grid.innerHTML=''; nores.style.display='block'; return; }
+  nores.style.display='none';
+  grid.innerHTML = results.map(v=>makeCard(v,v.level,q)).join('');
+}
+
+function clearSearch() {
+  document.getElementById('si').value = '';
+  document.getElementById('clearSrch').style.display = 'none';
+  showHome();
+}
+
+// ═══════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════
+function openModal(t) {
+  document.getElementById('authMo').classList.add('open');
+  document.getElementById('loginF').style.display = t==='login'?'block':'none';
+  document.getElementById('signupF').style.display = t==='signup'?'block':'none';
+}
+function closeModal() { document.getElementById('authMo').classList.remove('open'); }
+function switchMo(t) {
+  document.getElementById('loginF').style.display = t==='login'?'block':'none';
+  document.getElementById('signupF').style.display = t==='signup'?'block':'none';
+}
+function handleLogin() {
+  const e = document.getElementById('lEmail').value.trim();
+  const p = document.getElementById('lPass').value;
+  if(!e||!p){ showToast('⚠️','Fill in all fields'); return; }
+  if(!e.includes('@')){ showToast('⚠️','Enter a valid email'); return; }
+  const saved = JSON.parse(localStorage.getItem('px_user')||'null');
+  loginUser(saved&&saved.email===e?saved.name:e.split('@')[0], e);
+}
+function handleSignup() {
+  const n=document.getElementById('sName').value.trim();
+  const e=document.getElementById('sEmail').value.trim();
+  const p=document.getElementById('sPass').value;
+  if(!n||!e||!p){ showToast('⚠️','Fill in all fields'); return; }
+  if(!e.includes('@')){ showToast('⚠️','Enter a valid email'); return; }
+  if(p.length<6){ showToast('⚠️','Password must be 6+ chars'); return; }
+  localStorage.setItem('px_user', JSON.stringify({name:n,email:e}));
+  loginUser(n,e);
+}
+function socialLogin(provider) { loginUser(provider+' User', provider.toLowerCase()+'user@gmail.com'); }
+function loginUser(name, email) {
+  state.user={name,email};
+  document.getElementById('loginBtn').style.display='none';
+  document.getElementById('signupBtn').style.display='none';
+  document.getElementById('avWrap').style.display='flex';
+  document.getElementById('avBtn').textContent=name.charAt(0).toUpperCase();
+  document.getElementById('ddName').textContent=name;
+  document.getElementById('ddEmail').textContent=email;
+  closeModal();
+  showToast('🎉',`Welcome, ${name.split(' ')[0]}!`);
+  saveState();
+}
+function logout() {
+  state.user=null;
+  localStorage.removeItem('px_user');
+  document.getElementById('loginBtn').style.display='';
+  document.getElementById('signupBtn').style.display='';
+  document.getElementById('avWrap').style.display='none';
+  document.getElementById('udd').classList.remove('open');
+  showToast('👋','Signed out successfully');
+}
+function toggleDD() { document.getElementById('udd').classList.toggle('open'); }
+document.addEventListener('click', e => {
+  const w=document.getElementById('avWrap');
+  if(w&&!w.contains(e.target)) document.getElementById('udd').classList.remove('open');
+});
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+let toastTimer;
+function showToast(icon,msg){
+  clearTimeout(toastTimer);
+  const t=document.getElementById('toast');
+  document.getElementById('tIcon').textContent=icon;
+  document.getElementById('tMsg').textContent=msg;
+  t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ═══════════════════════════════════════════
+// SCROLL TOP
+// ═══════════════════════════════════════════
+window.addEventListener('scroll',()=>{
+  document.getElementById('stb').classList.toggle('show',window.scrollY>500);
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+(function init(){
+  applyDark();
+  buildHomepage();
+  ['coding','animation','videoediting'].forEach(buildCatPage);
+  if(state.user) loginUser(state.user.name, state.user.email);
+})();
+</script>
+</body>
+</html>
